@@ -1,6 +1,6 @@
 // Офлайн-кэш оболочки сайта. Видео не кэшируются (они большие), их всегда берём из сети.
-const V = "guardians-v1";
-const CORE = ["./", "./guardians-bjj.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const V = "guardians-v2";
+const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(
@@ -33,6 +33,6 @@ self.addEventListener("fetch", e => {
         }
         return res;
       })
-      .catch(() => caches.match(r).then(m => m || caches.match("./guardians-bjj.html")))
+      .catch(() => caches.match(r).then(m => m || caches.match("./index.html")))
   );
 });
